@@ -2,6 +2,7 @@
 
 \documentclass{resume}
 \usepackage{xeCJK}
+\usepackage{amssymb}
 \setCJKmainfont[BoldFont=STSongti-SC-Black]{STSongti-SC-Regular}
 \setCJKsansfont{STHeitiSC-Medium}
 \setlist{itemsep=0.1em, topsep=0.15em, leftmargin=1.5pc}
@@ -11,8 +12,8 @@
 \titlespacing*{\section}{0pt}{0.65em}{0.35em}
 \titlespacing*{\subsection}{0pt}{0.45em}{0.2em}
 \renewcommand{\name}[1]{\centerline{\normalfont\Huge #1}\vspace{0.75ex}}
-% 按推进顺序呈现功能点，不显示序号。
-\newenvironment{projecttimeline}{\begin{itemize}[label={}, leftmargin=0pt, labelsep=0pt]}{\end{itemize}}
+% 用小号右三角标记功能点，续行与正文对齐。
+\newenvironment{projecttimeline}{\begin{itemize}[label=\raisebox{0.12ex}{\scriptsize$\blacktriangleright$}, leftmargin=1.1em, labelsep=0.45em]}{\end{itemize}}
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
