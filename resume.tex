@@ -11,8 +11,8 @@
 \titlespacing*{\section}{0pt}{0.65em}{0.35em}
 \titlespacing*{\subsection}{0pt}{0.45em}{0.2em}
 \renewcommand{\name}[1]{\centerline{\normalfont\Huge #1}\vspace{0.75ex}}
-% 每个序号对应推进过程中的一个功能点，点内交代问题、方法与检查依据。
-\newenvironment{projecttimeline}{\begin{enumerate}[label={\footnotesize 0\arabic*}, leftmargin=1.7pc]}{\end{enumerate}}
+% 按推进顺序呈现功能点，不显示序号。
+\newenvironment{projecttimeline}{\begin{itemize}[label={}, leftmargin=0pt, labelsep=0pt]}{\end{itemize}}
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
