@@ -2,7 +2,6 @@
 
 \documentclass{resume}
 \usepackage{xeCJK}
-\usepackage{amssymb}
 \setCJKmainfont[BoldFont=STSongti-SC-Black]{STSongti-SC-Regular}
 \setCJKsansfont{STHeitiSC-Medium}
 \setlist{itemsep=0.1em, topsep=0.15em, leftmargin=1.5pc}
@@ -12,8 +11,6 @@
 \titlespacing*{\section}{0pt}{0.65em}{0.35em}
 \titlespacing*{\subsection}{0pt}{0.45em}{0.2em}
 \renewcommand{\name}[1]{\centerline{\normalfont\Huge #1}\vspace{0.75ex}}
-% 用小号右三角标记功能点，续行与正文对齐。
-\newenvironment{projecttimeline}{\begin{itemize}[label=\raisebox{0.12ex}{\scriptsize$\blacktriangleright$}, leftmargin=1.1em, labelsep=0.45em]}{\end{itemize}}
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
@@ -43,56 +40,23 @@
 \href{https://github.com/future-props-lab/fpl-workspace}{\faGithub\ 总仓库（fpl-workspace）}\quad
 \href{https://github.com/future-props-lab/visual-workshop}{\faGithub\ 视觉创作工坊（visual-workshop）}
 
-维护个人使用的办公与创作工作台项目，包含演示、笔记、视觉创作等多个工坊。视觉创作工坊用于整理角色、场景与分镜，生成图片和视频，也支持 Agent 读取素材、编辑画布和执行生成任务。
-\begin{projecttimeline}
-  \item \textbf{三维预演与生成参考：}针对文字难以准确描述空间和机位的问题，接入三维预演，将场景、人物位置与相机参数保存为可编辑文档，导出镜头画面作为生成参考；回填时校验场景版本与文件摘要，确保参考来源可追溯。
-  \item \textbf{Agent 与人工共同编辑：}为让自动生成过程保留人工调整空间，通过工具接口和 Skill 开放素材读取、画布编辑与生成任务操作，共用同一份项目状态；保留可编辑节点和引用关系，用版本校验拦截并发覆盖，并记录执行过程供核对。
-  \item \textbf{生成版本与迭代：}为保留每次创作试验的依据，提交任务时冻结提示词与参考素材快照，将结果绑定到对应输入；支持回看历史输入、修改后派生新版本，通过接口与界面检查历史恢复和草稿保留，便于比较结果并继续调整。
-\end{projecttimeline}
+个人开发演示、笔记、视觉创作等多个工坊，重点建设视觉创作工坊。通过工具接口和 Skill 让 Agent 读取素材、编辑画布和执行图像视频生成，人可以在同一项目中继续修改；接入三维预演，将构图与机位转成生成参考；用提示词和素材快照绑定生成结果，支持回看、比较和派生新版本，让创作过程可调整、可追溯。
 
 \section{工作经历与重点项目}
 \datedsubsection{\textbf{商汤科技}｜算法研究员}{2026.07 -- 至今}
 \datedline{算法研究员（实习）}{2024.08 -- 2026.06}
 
-% 项目摘要概括交付；下方按功能推进顺序展开，不拆成四类栏目。
+% 每个项目用短段落概括参与工作、关键方法与实现功能。
 \datedsubsection{\textbf{AI 客服中台}｜算法原型开发}{2026.08 -- 至今}
-搭建客服 Agent 原型，完成资料接入、知识检索、文本与语音服务、业务工具与工作流、人工协作，支持会话驱动的配置优化。
-\begin{projecttimeline}
-  \item \textbf{文档分块与索引：}为适配手册和 FAQ，实现固定窗口、递归、标题结构分块及问答提取；将检索用的摘要、问题与回答用的原文分开，保留章节上下文和来源，便于核对条件是否遗漏。
-  \item \textbf{向量与混合检索：}为兼顾自然问法和错误码等关键词，结合向量语义召回与 BM25，支持加权或 RRF 融合；统一返回原文与来源，供回答生成和引用追溯。
-  \item \textbf{生成式检索：}针对固定分块难以覆盖的跨段、跨文档问题，让 Agent 搜索、读大纲并按需扩读正文；限制轮次和阅读预算，只接受已读原文中的有效证据，校验来源与范围。
-  \item \textbf{Agent 与人工协作：}为处理需要查业务或人工介入的咨询，将配置、历史消息和问题组成上下文，循环调用工具并回传结果；接入语音与转人工，人工接管后停止 AI 自动回复，副驾建议由坐席确认后发送，保留调用和交接记录供核对。
-\end{projecttimeline}
-
-\newpage
-\section{工作项目（续）}
-\textbf{AI 客服中台（续）}
-\begin{projecttimeline}
-  \item \textbf{工作流运行：}面向需要按流程推进的多轮交互场景，将流程建模为会话状态机，按节点限定工具，由模型选择分支、服务端校验跳转；固定发布版本并用 CAS 保存进度，超限时兜底或转人工，配套测试覆盖图校验、状态冲突与终态处理。
-  \item \textbf{会话驱动迭代：}为把实际会话中的问题转成配置改进，生成带理由、消息引用和前后差异的修改建议；人工按字段采纳到草稿，复测后发布，保留依据与版本。
-\end{projecttimeline}
+搭建客服 Agent 原型，实现文档分块、向量与 BM25 混合检索，并支持 Agent 按需搜索、扩读原文和引用证据。将多轮业务流程建模为会话状态机，由模型选择分支、服务端校验跳转；接入业务工具、语音和人工接管，提供需坐席确认的回复建议；根据会话生成配置修改建议，经人工审核后发布。
 
 \datedsubsection{\textbf{PPT Agent}｜算法原型开发}{2025.01 -- 2025.07}
-搭建 PPT 自动生成演示系统，完成从大纲、页面生成到可编辑交付的原型，先后探索结构化模板、HTML 模板和整页生图重建。
-\begin{projecttimeline}
-  \item \textbf{结构化模板：}为让内容适配已有版式，结合 PPTX 解析与视觉理解，将内容和模板表示成关系树，编码后按相似度匹配，再按元素 ID 回填；保留原生对象与样式，通过渲染检查内容容量和换行。
-  \item \textbf{HTML 模板：}为扩展版式，把视觉稿转成可复用的 HTML / CSS 模板，按页组织资料并生成页面；读取实际 DOM 边界，先定位越界子元素，避免重复报告父节点，修改后复检，并结合截图检查重叠与可读性。
-  \item \textbf{整页生图与重建：}为兼顾视觉表现和后续改稿，先按大纲与统一风格生成页面，再用 Paddle、OCR 和 LaMa 分离文字、图片与背景，按坐标和层级重建 PPTX；对照原图检查版式和可编辑文字，复杂图表保留为图片。
-\end{projecttimeline}
+搭建从大纲到可编辑 PPT 的生成原型，探索三种方案：将内容与模板表示成关系树，按相似度匹配并回填；用 HTML / CSS 生成页面，通过 DOM 边界检查溢出；对整页生成图结合 OCR、版面解析与 LaMa 分离文字和背景，按坐标重建 PPTX，保留文字编辑能力，并对照渲染结果检查版式。
 
 \datedsubsection{\textbf{笔记 AI}｜搜索工作流与内容结构设计}{2024.08 -- 2024.12}
-参与笔记助手开发，完成搜索增强工作流与 XML 中间表示，支持文档问答、选区改写和续写。
-\begin{projecttimeline}
-  \item \textbf{搜索增强：}针对连续追问缺少背景的问题，用 Dify 串联查询改写、arXiv / SearXNG 检索和相关性重排；过滤空内容并保留来源编号，便于核对回答引用的资料。
-  \item \textbf{编辑接入：}为让不同任务的输出落到正确位置，用 XML 统一文档、选区、引用和模型输出；分别约定问答、替换与续写的内容范围，作为笔记端解析和应用的依据。
-\end{projecttimeline}
+参与笔记助手开发，用 Dify 串联查询改写、arXiv / SearXNG 检索与重排，补充连续追问所需的背景并保留引用来源；用 XML 统一文档、选区和模型输出，支持文档问答、选区改写与续写。
 
 \datedsubsection{\textbf{数据工程}｜数据构建与自动评测}{2024.08 -- 2024.10}
-构建自然语言操作 Excel 的训练数据与自动评测流程，并完成结构化输出校验和 GRPO 规则奖励设计。
-\begin{projecttimeline}
-  \item \textbf{样本构建：}为补齐表格类型和业务场景，从种子表格扩展排序、筛选、修改任务，生成表格、指令和 JSA 脚本数据；通过多次采样和人工复审筛查异常。
-  \item \textbf{执行评测：}考虑到脚本写法不同也可能得到相同结果，在同一输入上执行人工标注与模型脚本，统一结果格式后比对评分，再用人工评分核对评测口径。
-  \item \textbf{输出校验：}针对字段遗漏及日期、单位、精度差异，编写提取和校验规则，并设计 GRPO 关键词奖励；检查必需字段和格式，用于样本校验与模型版本评测。
-\end{projecttimeline}
+构建自然语言操作 Excel 的训练数据，生成表格、指令与 JSA 脚本并人工复审。通过执行结果比对评测脚本正确性，结合人工评分核对口径；编写字段、日期和精度校验规则，设计 GRPO 规则奖励，用于数据筛查与模型版本评测。
 
 \end{document}
