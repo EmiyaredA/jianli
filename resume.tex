@@ -11,7 +11,7 @@
 \titlespacing*{\section}{0pt}{0.65em}{0.35em}
 \titlespacing*{\subsection}{0pt}{0.45em}{0.2em}
 \renewcommand{\name}[1]{\centerline{\normalfont\Huge #1}\vspace{0.75ex}}
-% 用阶段序号呈现每个项目的推进过程。
+% 每个序号对应推进过程中的一个功能点，点内交代问题、方法与检查依据。
 \newenvironment{projecttimeline}{\begin{enumerate}[label={\footnotesize 0\arabic*}, leftmargin=1.7pc]}{\end{enumerate}}
 \clubpenalty=10000
 \widowpenalty=10000
@@ -47,39 +47,39 @@
 \datedsubsection{\textbf{商汤科技}｜算法研究员}{2026.07 -- 至今}
 \datedline{算法研究员（实习）}{2024.08 -- 2026.06}
 
-% 每个项目按推进过程展开：问题 → 思路 → 实现 → 检查。
+% 项目摘要概括交付；下方按功能推进顺序展开，不拆成四类栏目。
 \datedsubsection{\textbf{AI 客服中台}｜算法原型开发}{2026.08 -- 至今}
+搭建客服 Agent 原型，完成知识检索、业务工具调用、语音与人工交接，以及会话驱动的配置优化。
 \begin{projecttimeline}
-  \item \textbf{遇到的问题：}客服既要回答知识问题，也要查询业务信息、处理语音和转人工，需要把这些能力串在同一个对话流程里。
-  \item \textbf{处理思路：}让 Agent 根据问题调用工具；知识回答保留原文依据，需要人工处理时交接会话上下文。
-  \item \textbf{完成的工作：}搭建多轮工具调用原型，完成文档分块、混合检索和按需阅读原文的检索 Agent；接入语音与人工交接，并根据会话生成配置修改建议。
-  \item \textbf{检查方式：}用固定问题集和参考原文评测证据召回、精度及无答案问题；配置修改先看差异与会话依据，经人工审核和草稿复测后发布。
+  \item \textbf{知识问答：}为兼顾自然问法和错误码等关键词，完成文档分块、问答提取与向量 / BM25 混合检索，用固定问题集和参考原文评测召回与精度。
+  \item \textbf{原文检索：}针对分块可能遗漏上下文的问题，让 Agent 搜索并按需扩读原文；记录已读证据，校验引用来源和范围，并检查无相关证据时能否返回空结果。
+  \item \textbf{服务与交接：}为处理需要查业务或转人工的咨询，实现多轮工具调用，接入语音与人工接管；保留调用结果和会话上下文，用于核对执行过程与交接状态。
+  \item \textbf{配置迭代：}为把会话中发现的问题转成具体改进，生成带理由和消息引用的配置建议；人工查看差异、采纳到草稿，复测后再发布。
 \end{projecttimeline}
 
 \datedsubsection{\textbf{PPT Agent}｜算法原型开发}{2025.01 -- 2025.07}
+搭建 PPT 自动生成演示系统，先后实现结构化模板、HTML 模板、整页生图与可编辑重建三种方案。
 \begin{projecttimeline}
-  \item \textbf{遇到的问题：}生成内容需要适配版式，整页生图后文字又难以修改。
-  \item \textbf{处理思路：}先复用原生 PPT 模板，再探索 HTML 模板扩展版式，以及整页生图后恢复编辑能力的方案。
-  \item \textbf{完成的工作：}搭建三种方案的演示原型：JSON 模板匹配与填充、HTML 页面生成、结合 Paddle、OCR 和 LaMa 的图像分层重建，恢复原生文字与独立图片。
-  \item \textbf{检查方式：}通过浏览器渲染定位越界内容，修改后重新检查；对照视觉稿与导出文件，检查排版和可编辑对象，复杂图表保留为图片。
+  \item \textbf{结构化模板：}为让生成内容适配已有版式，将 PPTX 解析为语义 JSON，按内容结构匹配模板并填充；保留原生对象与样式，通过渲染检查长文本和换行。
+  \item \textbf{HTML 模板：}为扩展版式，将视觉稿转为 HTML / CSS 模板，结合资料生成页面；读取浏览器实际渲染坐标定位越界，修改后重新渲染检查。
+  \item \textbf{图像重建：}为解决整页生图后难以改稿的问题，结合 Paddle、OCR 和 LaMa 拆分文字、图片与背景，重建 PPTX；对照原图检查排版与编辑能力，复杂图表保留为图片。
 \end{projecttimeline}
 
 \newpage
 \section{工作项目（续）}
 \datedsubsection{\textbf{笔记 AI}｜搜索工作流与内容结构设计}{2024.08 -- 2024.12}
+参与笔记助手开发，完成搜索增强工作流与 XML 中间表示，支持文档问答、选区改写和续写。
 \begin{projecttimeline}
-  \item \textbf{遇到的问题：}用户会结合笔记和选区连续追问，搜索需要理解前文，模型输出也要适配问答、改写和续写。
-  \item \textbf{处理思路：}先补全查询背景、筛选相关资料，再统一文档上下文、来源引用和输出结构。
-  \item \textbf{完成的工作：}用 Dify 串联查询改写、arXiv / SearXNG 检索和重排；设计 XML 中间表示，对接笔记渲染与编辑。
-  \item \textbf{检查方式：}通过来源编号追溯检索资料；分别约定问答、选区替换和续写的输出范围与结构，供笔记端解析和应用。
+  \item \textbf{搜索增强：}针对连续追问缺少背景的问题，用 Dify 串联查询改写、arXiv / SearXNG 检索和相关性重排；过滤空内容并保留来源编号，便于核对回答引用的资料。
+  \item \textbf{编辑接入：}为让不同任务的输出落到正确位置，用 XML 统一文档、选区、引用和模型输出；分别约定问答、替换与续写的内容范围，作为笔记端解析和应用的依据。
 \end{projecttimeline}
 
 \datedsubsection{\textbf{数据工程}｜数据构建与自动评测}{2024.08 -- 2024.10}
+构建自然语言操作 Excel 的训练数据与自动评测流程，并完成结构化输出校验和 GRPO 规则奖励设计。
 \begin{projecttimeline}
-  \item \textbf{遇到的问题：}Excel 任务需要多样的训练样本；脚本写法、日期和单位不同，也会干扰结果判定。
-  \item \textbf{处理思路：}扩充任务样本，执行脚本后比较实际结果，并先统一格式再评分。
-  \item \textbf{完成的工作：}构建表格、指令和 JSA 脚本数据，开发执行结果比对与字段校验，设计 GRPO 关键词奖励约束输出结构。
-  \item \textbf{检查方式：}在同一输入上对比人工标注和模型脚本的执行结果，多次采样筛查异常，再由人工复审；用于数据校验和模型版本评测。
+  \item \textbf{样本构建：}为补齐表格类型和业务场景，从种子表格扩展排序、筛选、修改任务，生成表格、指令和 JSA 脚本数据；通过多次采样和人工复审筛查异常。
+  \item \textbf{执行评测：}考虑到脚本写法不同也可能得到相同结果，在同一输入上执行人工标注与模型脚本，统一结果格式后比对评分，再用人工评分核对评测口径。
+  \item \textbf{输出校验：}针对字段遗漏及日期、单位、精度差异，编写提取和校验规则，并设计 GRPO 关键词奖励；检查必需字段和格式，用于样本校验与模型版本评测。
 \end{projecttimeline}
 
 \section{个人开源项目}
@@ -87,11 +87,11 @@
 % https://github.com/EmiyaredA/Future-Props-Lab/commit/53b052ee5e896b84d08652a9ae4b68db9ef111a6
 \datedsubsection{\textbf{Future Props Lab（未来道具研究所）}}{2026.08 -- 至今}
 \href{https://github.com/EmiyaredA/Future-Props-Lab}{\faGithub\ github.com/EmiyaredA/Future-Props-Lab}
+
+个人开发开源创作工作台，支持演示文稿、笔记和视觉创作，让 Agent 生成与人工修改衔接。
 \begin{projecttimeline}
-  \item \textbf{遇到的问题：}Agent 生成后还需要人工改稿，历史结果也需要找回对应的提示词和素材。
-  \item \textbf{处理思路：}让 Agent 和人工操作同一份可编辑项目，并把生成结果与输入版本关联。
-  \item \textbf{完成的工作：}个人开发演示文稿、笔记和视觉创作工具，提供 CLI、Python SDK 与 Skill；支持剧本、分镜、素材管理和历史版本切换。
-  \item \textbf{检查方式：}结合接口测试与界面操作，核对切换历史输出时提示词、引用素材是否同步恢复，以及原草稿是否保留。
+  \item \textbf{Agent 接入：}为让生成结果能继续修改，提供 CLI、Python SDK 和 Skill，让 Agent 读写同一份可编辑项目；写入时校验版本冲突，并保留执行记录供核对。
+  \item \textbf{生成版本管理：}为找回历史结果对应的输入，将输出与提示词、引用素材绑定；通过接口测试和界面切换，核对输入是否同步恢复、原草稿是否保留。
 \end{projecttimeline}
 
 \end{document}
