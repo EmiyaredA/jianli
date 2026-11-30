@@ -2,15 +2,19 @@
 
 \documentclass{resume}
 \usepackage{xeCJK}
+\usepackage{amssymb}
+\geometry{top=0.55in,bottom=0.45in,footskip=20pt}
 \setCJKmainfont[BoldFont=STSongti-SC-Black]{STSongti-SC-Regular}
 \setCJKsansfont{STHeitiSC-Medium}
 \setlist{itemsep=0.1em, topsep=0.15em, leftmargin=1.5pc}
 \setlist[itemize,2]{label=\textbullet}
 % 中英文标题统一使用正常字形，避免英文小型大写与中文字体回退
 \titleformat{\section}{\normalfont\Large\raggedright}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{0.65em}{0.35em}
-\titlespacing*{\subsection}{0pt}{0.45em}{0.2em}
+\titlespacing*{\section}{0pt}{0.55em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.35em}{0.2em}
 \renewcommand{\name}[1]{\centerline{\normalfont\Huge #1}\vspace{0.75ex}}
+% 重点项目保留简短摘要，以小三角分列功能；控制间距以保持一页。
+\newenvironment{projectpoints}{\begin{itemize}[label=\raisebox{0.12ex}{\scriptsize$\blacktriangleright$}, leftmargin=1.1em, labelsep=0.45em, topsep=0.1em, itemsep=0.06em, parsep=0pt]}{\end{itemize}}
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
@@ -40,23 +44,37 @@
 \href{https://github.com/future-props-lab/fpl-workspace}{\faGithub\ 总仓库（fpl-workspace）}\quad
 \href{https://github.com/future-props-lab/visual-workshop}{\faGithub\ 视觉创作工坊（visual-workshop）}
 
-个人开发演示、笔记、视觉创作等多个工坊，重点建设视觉创作工坊。通过工具接口和 Skill 让 Agent 读取素材、编辑画布和执行图像视频生成，人可以在同一项目中继续修改；接入三维预演，将构图与机位转成生成参考；用提示词和素材快照绑定生成结果，支持回看、比较和派生新版本，让创作过程可调整、可追溯。
+个人开发演示、笔记、视觉创作等多个工坊，重点建设支持图像视频生成与分镜编辑的视觉创作工坊。
+\begin{projectpoints}
+  \item \textbf{Agent 协作：}通过工具接口和 Skill 开放素材读取、画布编辑与生成任务，保留可编辑节点和引用关系，让人能继续调整；用版本校验避免并发覆盖。
+  \item \textbf{三维预演：}接入可编辑的场景、人物与相机配置，将构图和机位导出为生成参考，补充文字难以描述的空间关系；校验场景版本与素材来源。
+  \item \textbf{生成迭代：}冻结提示词与参考素材快照，将生成结果绑定到对应输入，支持回看、比较和派生新版本；检查历史恢复与草稿保留，让试错过程可追溯。
+\end{projectpoints}
 
 \section{工作经历与重点项目}
 \datedsubsection{\textbf{商汤科技}｜算法研究员}{2026.07 -- 至今}
 \datedline{算法研究员（实习）}{2024.08 -- 2026.06}
 
-% 每个项目用短段落概括参与工作、关键方法与实现功能。
+% 重点项目分列少量功能点，其余项目保留简短段落。
 \datedsubsection{\textbf{AI 客服中台}｜算法原型开发}{2026.08 -- 至今}
-搭建客服 Agent 原型，实现文档分块、向量与 BM25 混合检索，并支持 Agent 按需搜索、扩读原文和引用证据。将多轮业务流程建模为会话状态机，由模型选择分支、服务端校验跳转；接入业务工具、语音和人工接管，提供需坐席确认的回复建议；根据会话生成配置修改建议，经人工审核后发布。
+搭建客服 Agent 原型，完成知识检索、业务工作流、语音服务与人工协作。
+\begin{projectpoints}
+  \item \textbf{知识检索：}实现文档分块、向量与 BM25 混合检索，支持 Agent 按需搜索和扩读原文；区分检索摘要与回答证据，保留来源供引用核对。
+  \item \textbf{工作流运行：}将多轮业务流程建模为会话状态机，由模型选择分支、服务端校验跳转，按节点限定工具；固定发布版本并用 CAS 保存进度，超限时兜底或转人工。
+  \item \textbf{人工协作与迭代：}接入业务工具、语音与人工接管，回复建议由坐席确认后发送；根据会话生成带引用和差异的配置建议，经人工审核、复测后发布。
+\end{projectpoints}
 
 \datedsubsection{\textbf{PPT Agent}｜算法原型开发}{2025.01 -- 2025.07}
-搭建从大纲到可编辑 PPT 的生成原型，探索三种方案：将内容与模板表示成关系树，按相似度匹配并回填；用 HTML / CSS 生成页面，通过 DOM 边界检查溢出；对整页生成图结合 OCR、版面解析与 LaMa 分离文字和背景，按坐标重建 PPTX，保留文字编辑能力，并对照渲染结果检查版式。
+搭建从大纲到可编辑 PPT 的生成原型，探索模板生成与整页生图重建。
+\begin{projectpoints}
+  \item \textbf{模板生成：}将内容与 PPTX 模板表示成关系树，按相似度匹配并回填；用 HTML / CSS 扩展版式，通过 DOM 边界与截图检查溢出、重叠和可读性。
+  \item \textbf{生图重建：}结合 OCR、版面解析与 LaMa 分离整页生成图的文字和背景，按坐标与层级重建 PPTX，保留文字编辑能力；对照原图检查版式，复杂图表保留为图片。
+\end{projectpoints}
 
 \datedsubsection{\textbf{笔记 AI}｜搜索工作流与内容结构设计}{2024.08 -- 2024.12}
 参与笔记助手开发，用 Dify 串联查询改写、arXiv / SearXNG 检索与重排，补充连续追问所需的背景并保留引用来源；用 XML 统一文档、选区和模型输出，支持文档问答、选区改写与续写。
 
 \datedsubsection{\textbf{数据工程}｜数据构建与自动评测}{2024.08 -- 2024.10}
-构建自然语言操作 Excel 的训练数据，生成表格、指令与 JSA 脚本并人工复审。通过执行结果比对评测脚本正确性，结合人工评分核对口径；编写字段、日期和精度校验规则，设计 GRPO 规则奖励，用于数据筛查与模型版本评测。
+构建自然语言操作 Excel 的表格、指令与 JSA 脚本数据，并人工复审；通过执行结果比对与人工评分核对评测口径。编写字段和格式校验规则，设计 GRPO 规则奖励，用于数据筛查与模型评测。
 
 \end{document}
