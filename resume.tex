@@ -11,6 +11,8 @@
 \titlespacing*{\section}{0pt}{0.65em}{0.35em}
 \titlespacing*{\subsection}{0pt}{0.45em}{0.2em}
 \renewcommand{\name}[1]{\centerline{\normalfont\Huge #1}\vspace{0.75ex}}
+% 用阶段序号呈现每个项目的推进过程。
+\newenvironment{projecttimeline}{\begin{enumerate}[label={\footnotesize 0\arabic*}, leftmargin=1.7pc]}{\end{enumerate}}
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
@@ -27,15 +29,13 @@
 \centerline{\href{https://github.com/EmiyaredA}{\faGithub\ github.com/EmiyaredA}}
 
 \section{个人摘要}
-商汤科技算法研究员，聚焦 Agent 应用、知识检索与文档生成。构建 AI 客服算法原型，参与 PPT 生成、笔记助手与自动评测开发；具备工具调用、原文证据校验与可编辑文档重建经验，个人开发开源创作工作台 Future Props Lab。
+商汤科技算法研究员，主要做 Agent 应用、知识检索和文档生成。参与 AI 客服、PPT 生成、笔记助手和数据评测，负责相关算法原型与流程开发；业余开发开源创作工具 Future Props Lab。
 
 \section{专业技能}
 \begin{itemize}
-  \item \textbf{Agent 开发：}Function Calling、上下文管理、工作流编排（Dify）、HITL（人机协同）。
-  \item \textbf{检索增强生成（RAG）：}Embedding、BM25、混合检索、RRF 融合、查询改写、Agentic Retrieval。
-  \item \textbf{文档智能（Document AI）：}多模态文档解析、版面分析、OCR、图像修复、结构化文档生成。
-  \item \textbf{LLM 评测与优化：}检索评测（Recall / Precision）、执行结果一致性评测、结构化输出校验、GRPO 奖励设计。
-  \item \textbf{编程语言与框架：}Python、TypeScript、SQL；FastAPI、React。
+  \item \textbf{Agent 与检索：}工具调用、上下文管理、Dify 工作流；向量检索、BM25、混合检索与生成式检索。
+  \item \textbf{文档处理与评测：}文档解析、OCR、版面识别、可编辑文档生成；检索评测、执行结果比对、结构化输出校验与 GRPO 奖励设计。
+  \item \textbf{语言与框架：}Python、TypeScript、SQL；FastAPI、React。
 \end{itemize}
 
 \section{教育与奖项}
@@ -47,51 +47,51 @@
 \datedsubsection{\textbf{商汤科技}｜算法研究员}{2026.07 -- 至今}
 \datedline{算法研究员（实习）}{2024.08 -- 2026.06}
 
-\datedsubsection{\textbf{AI 客服中台}｜算法原型构建}{2026.08 -- 至今}
-构建客服 Agent 原型：通过自然语言生成客服配置，结合知识库与业务工具处理咨询，并依据真实会话提出可审核的配置优化建议。
-\begin{itemize}
-  \item \textbf{Agent 运行与工具调用：}实现多轮工具调用循环，按会话装配已发布配置、历史消息和当前问题，支持知识检索、HTTP 业务工具及转人工；校验工具白名单与参数，将执行结果或错误返回模型继续决策，限制调用轮次并留存工具记录与引用。
-  \item \textbf{混合检索与文档处理：}针对手册章节和 FAQ，实现标题结构、递归、固定窗口及 Q\&A 等分块，保留章节上下文与问答原段关联；融合向量检索和 BM25，支持 RRF 或分数加权，兼顾语义问法与错误码、字段名的词项匹配。
-  \item \textbf{检索 Agent 与证据约束：}设计全文搜索、按需阅读及扩读流程，无需预先分块或向量化；登记已读证据，校验来源、内容哈希与行列范围，\textbf{仅接受已读原文中的有效证据}。以轮次和阅读预算限制探索，支持无相关证据时返回空结果。
-  \item \textbf{人工交接与会话迭代：}接入实时语音，处理插话暂停、误判恢复及人工接单后的 AI 退出与上下文交接；基于真实会话提出配置建议，展示\textbf{差异、理由与消息引用}，经字段及版本校验、人工审核和草稿复测后发布。
-  \item \textbf{检索评测：}实现基于版本化问题集与参考原文证据的评测流程，统一生成式与向量路径的查询条件和结果格式，支持证据召回、精度、全部证据命中及不可答问题的空结果判定。
-\end{itemize}
+% 每个项目按推进过程展开：问题 → 思路 → 实现 → 检查。
+\datedsubsection{\textbf{AI 客服中台}｜算法原型开发}{2026.08 -- 至今}
+\begin{projecttimeline}
+  \item \textbf{遇到的问题：}客服既要回答知识问题，也要查询业务信息、处理语音和转人工，需要把这些能力串在同一个对话流程里。
+  \item \textbf{处理思路：}让 Agent 根据问题调用工具；知识回答保留原文依据，需要人工处理时交接会话上下文。
+  \item \textbf{完成的工作：}搭建多轮工具调用原型，完成文档分块、混合检索和按需阅读原文的检索 Agent；接入语音与人工交接，并根据会话生成配置修改建议。
+  \item \textbf{检查方式：}用固定问题集和参考原文评测证据召回、精度及无答案问题；配置修改先看差异与会话依据，经人工审核和草稿复测后发布。
+\end{projecttimeline}
+
+\datedsubsection{\textbf{PPT Agent}｜算法原型开发}{2025.01 -- 2025.07}
+\begin{projecttimeline}
+  \item \textbf{遇到的问题：}生成内容需要适配版式，整页生图后文字又难以修改。
+  \item \textbf{处理思路：}先复用原生 PPT 模板，再探索 HTML 模板扩展版式，以及整页生图后恢复编辑能力的方案。
+  \item \textbf{完成的工作：}搭建三种方案的演示原型：JSON 模板匹配与填充、HTML 页面生成、结合 Paddle、OCR 和 LaMa 的图像分层重建，恢复原生文字与独立图片。
+  \item \textbf{检查方式：}通过浏览器渲染定位越界内容，修改后重新检查；对照视觉稿与导出文件，检查排版和可编辑对象，复杂图表保留为图片。
+\end{projecttimeline}
 
 \newpage
 \section{工作项目（续）}
-\datedsubsection{\textbf{PPT Agent}｜算法原型构建}{2025.01 -- 2025.07}
-搭建 PPT 自动生成演示系统，实现语义 JSON 模板、视觉稿转 HTML 模板、整页生图后重建三种方案。
-\begin{itemize}
-  \item \textbf{模板解析与内容生成：}解析 PPTX 并结合多模态模型识别页型、内容角色与逻辑关系，生成语义 JSON 模板；按大纲匹配模板并填充标题、正文及图片，\textbf{保留原生对象与样式}，支持逐页并发生成、按序归集。
-  \item \textbf{HTML 生成与渲染检查：}将视觉稿转为可复用 HTML / CSS 模板，结合联网搜索与正文整理生成逐页资料和页面；读取浏览器渲染后的元素位置与尺寸，定位越界元素，供修改后重新渲染复检。
-  \item \textbf{整页图转可编辑 PPTX：}结合 Paddle 布局识别、OCR 与样式提取分离文字和视觉素材，用遮罩膨胀及 LaMa 修复背景，按坐标与层级恢复\textbf{原生文本框和独立图片}；支持 PDF / 图像输入，复杂图表及插画保留为图片。
-\end{itemize}
-
-\datedsubsection{\textbf{笔记 AI}｜搜索工作流与中间表示设计}{2024.08 -- 2024.12}
-面向笔记场景构建搜索增强工作流与基于 XML 的中间表示（IR），统一文档上下文、检索证据与模型输出，支持 AI 能力在问答、改写与续写等交互场景中接入。
-\begin{itemize}
-  \item \textbf{搜索增强工作流：}基于 Dify 编排多轮查询改写、检索路由、多源检索与相关性重排，接入 arXiv 和 SearXNG；将检索结果组织为带来源标识的上下文，支持直接问答与搜索工具调用。
-  \item \textbf{XML 中间表示与交互协议：}定义块级与行内级内容结构及来源引用约定，将文档上下文、检索证据与模型输出组织为 XML 表示，衔接模型生成与笔记渲染、编辑；结合文档、选区和任务指令，支持文档问答、局部改写及内容续写等交互方式。
-\end{itemize}
+\datedsubsection{\textbf{笔记 AI}｜搜索工作流与内容结构设计}{2024.08 -- 2024.12}
+\begin{projecttimeline}
+  \item \textbf{遇到的问题：}用户会结合笔记和选区连续追问，搜索需要理解前文，模型输出也要适配问答、改写和续写。
+  \item \textbf{处理思路：}先补全查询背景、筛选相关资料，再统一文档上下文、来源引用和输出结构。
+  \item \textbf{完成的工作：}用 Dify 串联查询改写、arXiv / SearXNG 检索和重排；设计 XML 中间表示，对接笔记渲染与编辑。
+  \item \textbf{检查方式：}通过来源编号追溯检索资料；分别约定问答、选区替换和续写的输出范围与结构，供笔记端解析和应用。
+\end{projecttimeline}
 
 \datedsubsection{\textbf{数据工程}｜数据构建与自动评测}{2024.08 -- 2024.10}
-面向自然语言驱动的 Excel 操作与大模型结构化生成，承担任务数据构建、执行评测及规则奖励设计，支持训练样本校验与模型版本评测。
-\begin{itemize}
-  \item \textbf{Excel 操作任务的数据与评测：}围绕排序、筛选和修改等任务，基于种子表格扩展教育、金融等业务样本，构建“表格、自然语言指令、JSA 脚本”对应数据；在相同输入下执行人工标注与模型生成的脚本，对结果规范化比对并加权评分，结合多次采样与人工复审筛查异常，形成数据生产、标注校验与版本回归评测流程。
-  \item \textbf{结构化生成的校验与奖励设计：}针对模型输出中的关键字段遗漏，以及文本、日期、数值的格式差异，构建分层提取与校验规则，处理精度、单位和日期格式；设计基于正则的 GRPO 分层关键词奖励，将业务所需的字段结构纳入奖励约束。
-\end{itemize}
+\begin{projecttimeline}
+  \item \textbf{遇到的问题：}Excel 任务需要多样的训练样本；脚本写法、日期和单位不同，也会干扰结果判定。
+  \item \textbf{处理思路：}扩充任务样本，执行脚本后比较实际结果，并先统一格式再评分。
+  \item \textbf{完成的工作：}构建表格、指令和 JSA 脚本数据，开发执行结果比对与字段校验，设计 GRPO 关键词奖励约束输出结构。
+  \item \textbf{检查方式：}在同一输入上对比人工标注和模型脚本的执行结果，多次采样筛查异常，再由人工复审；用于数据校验和模型版本评测。
+\end{projecttimeline}
 
 \section{个人开源项目}
-% 时间依据：首次代码提交（发布初版）2026-08-03；2026-11-16 仍有代码更新。
+% 时间依据：首次代码提交（发布初版）2026-08-03。
 % https://github.com/EmiyaredA/Future-Props-Lab/commit/53b052ee5e896b84d08652a9ae4b68db9ef111a6
-% https://github.com/EmiyaredA/Future-Props-Lab/commit/77cd5f238a7fd138319bd7d43af588cbd9cab49b
-\datedsubsection{\textbf{Future Props Lab（未来道具研究所）}｜个人开源项目}{2026.08 -- 至今}
+\datedsubsection{\textbf{Future Props Lab（未来道具研究所）}}{2026.08 -- 至今}
 \href{https://github.com/EmiyaredA/Future-Props-Lab}{\faGithub\ github.com/EmiyaredA/Future-Props-Lab}
-
-个人开发的创作工作台，统一项目与素材管理，让外部 Agent 与人工在同一份可编辑工程中接续创作。
-\begin{itemize}
-  \item \textbf{面向 Agent 的工具接口：}提供 CLI、Python SDK 与工坊 Skill，适配 Codex、Claude Code、OpenCode 等，支持读取项目、管理素材、精确编辑和导出；用于演示文稿、笔记及视觉创作等工作流。
-  \item \textbf{编辑上下文与执行状态：}提供项目、选区与版本上下文，校验权限、审批及写入冲突；保存执行记录和生成任务状态，支持 Agent 生成与人工改稿衔接。
-\end{itemize}
+\begin{projecttimeline}
+  \item \textbf{遇到的问题：}Agent 生成后还需要人工改稿，历史结果也需要找回对应的提示词和素材。
+  \item \textbf{处理思路：}让 Agent 和人工操作同一份可编辑项目，并把生成结果与输入版本关联。
+  \item \textbf{完成的工作：}个人开发演示文稿、笔记和视觉创作工具，提供 CLI、Python SDK 与 Skill；支持剧本、分镜、素材管理和历史版本切换。
+  \item \textbf{检查方式：}结合接口测试与界面操作，核对切换历史输出时提示词、引用素材是否同步恢复，以及原草稿是否保留。
+\end{projecttimeline}
 
 \end{document}
