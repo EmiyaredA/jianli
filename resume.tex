@@ -44,6 +44,18 @@
 \datedline{\textbf{福州大学}｜计算机科学与技术，工学学士}{2018.09 -- 2022.06}
 本科排名 20/151（前 15\%），国家励志奖学金、一等奖学金。全国大学生集成电路创新创业大赛\textbf{全国二等奖}（2021）；中国大学生服务外包创新创业大赛\textbf{全国三等奖}（2020）。
 
+\section{个人开源项目}
+% 时间沿用 Future Props Lab 项目首次发布，非独立工坊仓库创建日期。
+\datedsubsection{\textbf{Future Props Lab}\ {\small\raisebox{-0.15ex}{Visual Workshop（视觉创作工坊）}}}{2026.08 -- 至今}
+\href{https://github.com/future-props-lab/visual-workshop}{\faGithub\ github.com/future-props-lab/visual-workshop}
+
+个人开发演示、笔记、视觉创作等多个工坊，支持 Agent 与人工协作。其中视觉创作工坊完成了剧本分镜、素材管理、图像与视频生成及版本管理，以下围绕该工坊展开。
+\begin{projecttimeline}
+  \item \textbf{剧本与分镜：}为把创作设定落实到镜头，按分集、场景和镜头组织剧本，关联角色、场景与道具素材；将正文引用带入分镜，便于逐镜核对设定与生成条件。
+  \item \textbf{Agent 协作：}为让生成结果能继续改稿，提供工具接口与 Skill，让 Agent 和人工操作同一份画布与分镜；写入时校验版本冲突，保留任务状态和执行记录供核对。
+  \item \textbf{生成版本管理：}为找回历史结果对应的输入，将输出与提示词、引用素材绑定；通过接口测试和界面切换，核对输入是否同步恢复、原草稿是否保留。
+\end{projecttimeline}
+
 \section{工作经历与重点项目}
 \datedsubsection{\textbf{商汤科技}｜算法研究员}{2026.07 -- 至今}
 \datedline{算法研究员（实习）}{2024.08 -- 2026.06}
@@ -56,12 +68,16 @@
   \item \textbf{向量与混合检索：}为兼顾自然问法和错误码等关键词，结合向量语义召回与 BM25，支持加权或 RRF 融合；统一返回原文与来源，用同一问题集比较检索效果。
   \item \textbf{生成式检索：}针对固定分块难以覆盖的跨段、跨文档问题，让 Agent 搜索、读大纲并按需扩读正文；限制轮次和阅读预算，只接受已读原文中的有效证据，校验来源与范围。
   \item \textbf{Agent 与人工协作：}为处理需要查业务或人工介入的咨询，将配置、历史消息和问题组成上下文，循环调用工具并回传结果；接入语音与转人工，人工接管后停止 AI 自动回复，副驾建议由坐席确认后发送，保留调用和交接记录供核对。
-  \item \textbf{会话驱动迭代：}为把实际会话中的问题转成配置改进，生成带理由、消息引用和前后差异的修改建议；人工按字段采纳到草稿，复测后发布，保留依据与版本。
-  \item \textbf{评测设计与实现：}为区分检索、回答和工具执行的问题，设计分层评测，覆盖任务完成度、耗时及多次运行稳定性；已实现固定问题集下的证据召回、精度和无答案问题评测。
 \end{projecttimeline}
 
 \newpage
 \section{工作项目（续）}
+\textbf{AI 客服中台（续）}
+\begin{projecttimeline}
+  \item \textbf{会话驱动迭代：}为把实际会话中的问题转成配置改进，生成带理由、消息引用和前后差异的修改建议；人工按字段采纳到草稿，复测后发布，保留依据与版本。
+  \item \textbf{评测设计与实现：}为区分检索、回答和工具执行的问题，设计分层评测，覆盖任务完成度、耗时及多次运行稳定性；已实现固定问题集下的证据召回、精度和无答案问题评测。
+\end{projecttimeline}
+
 \datedsubsection{\textbf{PPT Agent}｜算法原型开发}{2025.01 -- 2025.07}
 搭建 PPT 自动生成演示系统，完成从大纲、页面生成到可编辑交付的原型，先后探索结构化模板、HTML 模板和整页生图重建。
 \begin{projecttimeline}
@@ -83,18 +99,6 @@
   \item \textbf{样本构建：}为补齐表格类型和业务场景，从种子表格扩展排序、筛选、修改任务，生成表格、指令和 JSA 脚本数据；通过多次采样和人工复审筛查异常。
   \item \textbf{执行评测：}考虑到脚本写法不同也可能得到相同结果，在同一输入上执行人工标注与模型脚本，统一结果格式后比对评分，再用人工评分核对评测口径。
   \item \textbf{输出校验：}针对字段遗漏及日期、单位、精度差异，编写提取和校验规则，并设计 GRPO 关键词奖励；检查必需字段和格式，用于样本校验与模型版本评测。
-\end{projecttimeline}
-
-\section{个人开源项目}
-% 时间依据：首次代码提交（发布初版）2026-08-03。
-% https://github.com/EmiyaredA/Future-Props-Lab/commit/53b052ee5e896b84d08652a9ae4b68db9ef111a6
-\datedsubsection{\textbf{Future Props Lab（未来道具研究所）}}{2026.08 -- 至今}
-\href{https://github.com/EmiyaredA/Future-Props-Lab}{\faGithub\ github.com/EmiyaredA/Future-Props-Lab}
-
-个人开发开源创作工作台，支持演示文稿、笔记和视觉创作，让 Agent 生成与人工修改衔接。
-\begin{projecttimeline}
-  \item \textbf{Agent 接入：}为让生成结果能继续修改，提供 CLI、Python SDK 和 Skill，让 Agent 读写同一份可编辑项目；写入时校验版本冲突，并保留执行记录供核对。
-  \item \textbf{生成版本管理：}为找回历史结果对应的输入，将输出与提示词、引用素材绑定；通过接口测试和界面切换，核对输入是否同步恢复、原草稿是否保留。
 \end{projecttimeline}
 
 \end{document}
